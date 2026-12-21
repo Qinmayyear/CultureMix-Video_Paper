@@ -1,55 +1,84 @@
 \section{Additional Benchmark Details}
 \label{sec:appendix-benchmark}
 
-\subsection{Proposed Annotation Record}
+\subsection{Annotation Record}
 \label{sec:annotation-record}
 
-\paragraph{Source and event.}
-Store the source identifier and URL, collection date, query provenance,
-license or permission evidence, event-group identifier, and the original
-start and end times of the evaluation unit. Record native audio,
-embedded text, supplied subtitles, and unavailable content separately.
-An event description should report what happens before cultural
-interpretation is added.
+\paragraph{Element and evidence.}
+A local ID such as A1 links an element to its clips and pairs. The
+letter groups elements by broad association within the annotator's
+inventory. The number distinguishes elements in that group. IDs restart
+in each video. Reviewers check the written associations when reconciling
+inventories. The same cue menu applies to the full video and its clips
+(Table~\ref{tab:types}).
 
-\paragraph{Cue instance.}
-Assign a stable identifier to each cue. Store its description, canonical
-concept and aliases, component type, and one or more supported cultural
-associations. Record the basis of each association and an uncertainty
-flag. Evidence consists of channel labels and a set of time intervals;
-optional image regions can support visually localized cues. A channel
-should be marked only when it supports the specified cue, rather than
-merely being present in the video.
+\begin{table}[ht]
+\small
+\centering
+\begin{tabularx}{\columnwidth}{@{}lX@{}}
+\toprule
+Code & Evidence type and example \\
+\midrule
+V-ACT & Action or technique, such as rolling rice in a mat \\
+V-INT & Social interaction, such as offering tea to elders \\
+V-DRESS & Clothing or adornment, such as a crossed collar and ties \\
+V-OBJ & Object or material, such as a textile sample or an instrument \\
+V-SET & Setting or architecture, such as a temple facade \\
+V-TEXT & Visible text, such as a legible inscription or embedded caption \\
+\midrule
+A-SP & Speech, such as a narrator naming a dish \\
+A-MUS & Music or vocal performance, such as a recognizable chant \\
+A-SND & Other non-speech sound, such as the distinctive sound of a tool \\
+\bottomrule
+\end{tabularx}
+\caption{Six visual and three audio evidence types. Select a type
+only when it helps identify the element.}
+\label{tab:types}
+\end{table}
 
-\paragraph{Relation instance.}
-Store the identifiers of participating cues, entities, or contexts, a
-candidate relation frame, and the assignment of node identifiers to its roles.
-Any cultural association attached to an entity or context needs a separate
-evidence record. \todo{Confirm the node schema and treatment of integrated results.}
-Record whether the relation is symmetric and whether the judgment is
-supported by audiovisual evidence, additional metadata, or neither.
-The ordering of node identifiers is not a semantic direction. Preserve
-the evidence supporting the relation itself, since evidence that two
-cues exist does not necessarily explain how they are connected.
-\todo{Freeze field names and allowed values after the pilot.}
+Select interaction when the participants' roles matter, even if a
+gesture also supports the action label. Seeing an instrument does
+not establish that it produces the soundtrack.
+
+\paragraph{Clip and pair.}
+A scope note and a general clip observation are optional.
+Pair evidence is required. For instance, a viewer can verify that a
+banner names the event while a lion dance takes place in front of it.
+Cutting from the banner to the dance changes the timing label
+but can preserve the context.
 
 \subsection{Boundary Cases for Adjudication}
 \label{sec:boundary-cases}
-\begin{itemize}
-    \item A recognizable practice occurs in a different country, but no
-    cue in the video identifies the receiving context. This may require
-    metadata and should not receive an unsupported audiovisual label.
-    \item Two traditions share a practice. Several valid associations
-    for that practice do not alone establish cultural mixing.
-    \item Two forms appear successively in unrelated montage shots.
-    Temporal proximity alone does not establish a shared event.
-    \item A component is integrated into a base form, but the base cannot
-    be identified reliably. Annotators should record the uncertainty
-    rather than assign direction from the query order.
-    \item A narrative adaptation is recognizable only from its title.
-    The source--derivative relation belongs to the metadata-assisted
-    condition unless the audiovisual evidence independently supports it.
-\end{itemize}
+
+\paragraph{Shared item or coordinated activity.}
+Ask what the named pair contributes. A cut and a textile can be
+features of one garment. A rolling technique and jollof rice are
+connected through a preparation step when the cook rolls the rice
+in a sheet of nori. The same video can support different judgments
+for different pairs.
+
+\paragraph{Context or juxtaposition.}
+An element provides context when it identifies the setting or
+occasion of the other. A decoration in the background alone need
+not identify the occasion. When two activities clearly proceed
+independently, select juxtaposition even if they are simultaneous.
+
+\paragraph{Uncertainty or absence.}
+If a band and a dancer are visible but the source of the music
+cannot be established, their connection may be uncertain. Both
+elements are present, so the timing is still scored. If the band
+is absent under the specified scope, the pair receives no relation
+judgment. A clip with no selected cues needs an explicit review
+to distinguish a verified empty set from an unfinished record.
+
+\paragraph{Shared names and external evidence.}
+Multiple associations for one practice do not establish two elements.
+When only the title supplies a specific name, reviewers check whether
+the recording independently supports that level of specificity.
+An association that depends on additional documentation is eligible
+only in a condition that supplies the necessary evidence.
+\todo{Define when a broader name is acceptable and how reviewers
+handle a connection with two plausible labels.}
 
 \subsection{Protocol and Release Audit}
 \label{sec:release-audit}

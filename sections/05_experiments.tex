@@ -7,24 +7,55 @@ Qwen2.5-Omni-7B~\citep{xu2025qwen25omni} is a candidate native audiovisual basel
 \todo{Confirm the model lineup, including the proprietary baseline, checkpoint revisions, API snapshots, and inference budgets.}
 
 \subsection{Input Conditions and Diagnostic Controls}
-Following v-HUB~\citep{shi2025vhub}, we separate inputs by modality.
-\textbf{V} supplies silent frames, including any text visible in them.
-\textbf{VA} supplies the same frames with native audio.
-\textbf{T} supplies only text, such as a controlled description or cue list.
-\todo{Confirm the input conditions and the content and authorship of supplied text.}
+\label{sec:controls}
 
-\emph{ASR/OCR-assisted} conditions add speech transcripts or OCR output.
-A separate metadata-assisted condition supplies video titles, descriptions, or other source information.
-Paired V and VA comparisons use the same clips and model.
+\paragraph{Which information supports an answer?}
+Following v-HUB~\citep{shi2025vhub}, we plan to compare silent frames
+(\textbf{V}) with the same frames and original audio (\textbf{VA}).
+Both include text visible in the frames. An audio-only condition
+(\textbf{A}) uses the original soundtrack.
+The primary comparison holds the model and visual sampling fixed
+when adding sound. We score only reviewed evidence available under
+each condition and report how many items remain comparable.
+Unreviewed channels are excluded from scoring.
 
-Reference labels reflect the evidence available in each condition.
-For example, a cue supported only by audio has an empty evidence set in V.
-We score claims supported by the supplied modalities and report unanswerable items separately.
-\todo{Define modality-specific answerability, reference masks, and coverage reporting before evaluation.}
+A metadata-only control predicts traditions and names from titles
+and descriptions. We also compare VA with and without this metadata.
+For the screening targets, we report recall separately for names
+supplied and omitted by the uploader. We flag explicit mentions in
+speech or on-screen text separately. For example, a recipe can name
+an ingredient on screen even when the description omits it.
+% SEA-011 shows the ingredient name TAU CHEO at 00:33. The
+% title and description name chilli crab and linguine.
+\todo{Specify the transcript and text controls, input budgets, and
+answerability checks for each condition.}
 
-In the \emph{oracle-node} setting, the model receives descriptions of the annotated target nodes.
-In the candidate \emph{end-to-end} setting, it identifies instances before predicting their relations.
-The \emph{node-text-only} control uses the same node descriptions to measure how much relation information the descriptions convey on their own.
-\todo{Confirm oracle input fields, instance-resolution outputs, the leakage control, and whether to retain the end-to-end relation condition.}
+\paragraph{Can names predict the evidence?}
+For Task~2 we compare link F1 given the same verified names with
+and without video. This tests how well names alone predict evidence
+types. In the full task we also report link errors when both the
+element set and type set are correct.
+
+\paragraph{Does the answer depend on the clip?}
+For Task~3 we compare the clip and inventory with the inventory
+alone. Visual controls use one sampled frame or the same silent
+frames in shuffled order. We compare windows with the same scope,
+separating changes in presence from changes in the relation of
+a fixed pair. For a relation change we require correct answers
+in both windows. Baselines always predict synchrony for timing
+and the most frequent development label for content. We report
+per-class recall to expose errors on rare labels.
+\todo{Verify enough examples of each contrast and specify frame selection.}
+
+\paragraph{Do discovery errors propagate?}
+We plan to measure Task~2 link recall on videos where the model
+identified the complete set of traditions in Task~1, alongside
+unconditional recall and the number of qualifying videos.
+For Task~3 we first supply the reviewed inventory. In a second run,
+we use only the IDs and names from the model's own Task~2 output.
+We align those IDs to the reference using the Task~2 matching rules.
+A missing element can then lower both presence and pair scores.
+% Within-video contrasts do not identify a causal effect of cultural
+% interference. That claim would require a controlled intervention.
 
 \subsection{Implementation Details}

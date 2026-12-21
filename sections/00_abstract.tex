@@ -1,9 +1,14 @@
-% Original scaffold TODO: summarize motivation, benchmark design, tasks, evaluation, and findings.
-Cultural practices often travel across communities, languages, and settings.
-A video may show a familiar dance performed by a different community, a dish prepared with ingredients from another tradition, or a story adapted through another art form.
-These examples require models to recognize cultural cues and understand how they relate.
-We propose \benchmark{}, a benchmark for understanding cultural mixing in real-world video.
-Each cue is described by its cultural associations, component type, and supporting visual, auditory, or textual evidence.
-Two core tasks assess cue recognition and evidence-modality attribution.
-A candidate task additionally asks models to identify a relation frame and assign its participants to semantic roles, while allowing symmetric relations and insufficient evidence.
-The evaluation separates recognition errors from role-assignment errors and uses text-only controls to test what the video contributes.
+A video can show a hanbok and a batik sample separately, then show
+a jacket that combines the two. Naming the traditions alone cannot
+distinguish these moments.
+We propose \benchmark{}, a benchmark for cultural mixing in video.
+It tests whether multimodal models can link each element to the
+evidence for it as a scene unfolds.
+Three tasks ask models to identify broad traditions across a video,
+name the elements supported by each type of visual or audio
+evidence, and determine which elements appear in a given clip and how
+they relate. We piloted the protocol on 30 videos involving Southeast
+Asian traditions. A shared inventory links full-video answers
+to clip-level judgments. This design lets us distinguish missed
+elements, incorrect evidence assignments, and errors about how two
+elements appear together.

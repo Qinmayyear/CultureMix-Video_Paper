@@ -1,143 +1,167 @@
 \section{Benchmark Motivation and Construction}
 \label{sec:benchmark}
 
-\subsection{Scope and Definitions}
-% Original scaffold TODO: Define the cultural knowledge and video understanding
-% abilities evaluated by the benchmark, including what is outside its scope.
-We study how models interpret cultural elements when their surrounding
-context does not point to a single cultural association. A performance can
-retain a recognizable form while its performers, music, or social purpose
-change. The same problem arises when a garment combines a familiar shape
-with another textile tradition, or when a food practice enters a different
-ceremonial setting. Recognizing each element and explaining its role are
-separate requirements.
+\subsection{Scope and Units of Analysis}
+\citet{hao-etal-2016-advancing} describe culture mixing in terms of
+symbols from different cultures appearing together in space and time.
+Video also lets us observe what happens before and after such a display.
+We therefore distinguish \emph{coverage across a recording} from
+\emph{a connection within a clip}. A recording can present traditions
+in separate segments. Their presence in the same video alone cannot
+establish that they interact.
 
-\paragraph{Culture and cultural association.}
-We use \emph{culture} operationally to refer to learned and shared practices,
-material expressions, and meanings associated with communities and
-traditions. This definition supports annotation of observable examples; it
-does not treat a culture as a fixed list of national traits. A
-\emph{cultural association} links an observed element to a documented
-tradition, community, region, or cultural context. Several associations may
-be valid. A national label does not establish exclusive ownership,
-historical origin, or the identity of the people in a video.
-A carrier or receiving context may have a documented cultural association,
-but appearance alone is not evidence of a person's affiliation.
-\todo{Confirm the cultural descriptors and references used to validate associations.}
+\paragraph{What qualifies.}
+We screen for at least two distinguishable elements with different
+supported cultural associations. At least one screening target in
+SEA30 is linked to a Southeast Asian community or tradition.
+An \emph{element} is a named practice,
+object, feature, sound, expression, or setting that a viewer can point
+to in the recording. An \emph{association} links it to a tradition or
+community. Two local traditions can belong to the same country.
+Conversely, assigning two names or origins to a single object does not
+by itself give us two elements.
 
-\paragraph{Cue, component, and evidence.}
-A \emph{cultural cue} is a particular element in a video that supports a
-cultural interpretation. Its \emph{component type} describes what the
-element is, such as a practice, movement, musical element, garment,
-language, setting, or social interaction. Its \emph{evidence channel}
-records where the supporting information appears: visual appearance,
-visual action, non-speech audio, speech, or visible text. For example, a
-musical practice is a component, while the sound recording is an evidence
-channel. Expert knowledge may be needed to connect the observed element
-to a tradition; such knowledge should be documented separately from the
-observation itself.
+A performance in a new setting can qualify when the recording supports
+both the practice and the setting, for example through a legible festival
+banner. A filming location alone cannot establish the occasion or the
+participants' affiliations. We make no inference about a person's
+cultural identity from appearance. We evaluate the associations
+supported by the recording, leaving historical ownership, authenticity,
+and intent outside the task.
 
-\paragraph{Cultural mixing.}
-We define a cultural-mixing example as a scene or coherent event containing
-distinguishable elements associated with different cultural contexts.
-These may be two cultural cues, or a cue and a separately documented
-carrier or receiving context. A change in performers or setting can
-therefore qualify without changing the form itself. This includes
-coexistence, component incorporation, and adaptation or fusion.
-Technical fusion is therefore not required. However, a compilation that
-places unrelated clips next to each other does not by itself establish a
-mixed event. Nor does assigning several valid cultural labels to one cue
-automatically create multiple cue instances.
-The sample's inclusion and a task's available evidence are separate:
-claims requiring external provenance are evaluated only when that
-information is supplied in a declared metadata-assisted condition.
-\todo{Validate these inclusion boundaries on examples with shared traditions and overlapping contexts.}
+\subsection{Collection and Screening}
+\label{sec:collection}
+Our Southeast Asian pilot, SEA30, covers performances, food preparation,
+clothing and crafts, ceremonies, and architecture. We searched YouTube
+with combinations of element names, local terms, and settings. For
+example, a query can combine a dish with a preparation technique from
+another tradition. For each retained video, the screening record links
+the source identifier and retrieval terms to two candidate elements.
+It gives a time and an observation for each, along with sources for
+checking their names and associations.
+% The screening log distinguishes exact queries from reconstructed search paths.
+% A candidate pair can change after inspection. Keep both versions in the log.
 
-\paragraph{What the benchmark measures.}
-In this paper, \emph{cultural understanding} means recognizing culturally
-associated elements, identifying evidence for them, and, in the candidate
-relation task, assigning their roles within the observed event. We do not
-measure a model's cultural identity, values, authenticity judgments, or
-ability to determine cultural ownership. Historical influence and creator
-intent are outside the primary V and VA tasks unless separate evidence is given.
+We separate text supplied by the uploader from text visible in the
+recording. For the two screening targets, we record whether the title
+and description together name both, one, or neither. A video in the
+last group can still name an element in a caption or in speech.
+These categories describe the information available to a viewer.
+They cannot tell us which source an annotator used.
 
-% The supplied world-modelling guidelines motivate attention to activities,
-% local practices, and overlapping region/language labels. Their 8--15 second
-% limit, prefix/suffix prediction, and single-category rule are not adopted.
-The working scope extends beyond the initial performing-arts search pilot
-to food practices, clothing and materials, crafts, architecture and
-decoration, rituals, and media adaptations.
-\todo{Confirm the final domain list, cultural coverage, and feasible collection targets.}
+\subsection{Annotation Protocol}
+\label{sec:annotation}
+The pilot uses four linked sheets. Annotators work independently.
+The same records support all three tasks in Section~\ref{sec:tasks}.
 
-\subsection{Data Collection}
-% Original scaffold TODO: Describe video sources, inclusion criteria,
-% cultural coverage, licensing, and filtering.
+\paragraph{Videos.}
+Annotators watch each full recording with sound. They can consult
+the original title and description, English translations where
+available, public search, and translation tools to check names.
+The screening targets and suggested windows are withheld. Each proposed
+element needs evidence in the video. Annotators flag unresolved
+identifications for review.
 
-\paragraph{Sources and retrieval.}
-The pilot uses publicly discoverable YouTube videos. We propose searching
-for combinations of a cultural form or component and a second component
-or context. Queries may use local names, transliterations, and the
-language of the receiving community. For example, a practice name can be
-combined with a local event or institution. Model assistance may suggest
-queries and related entities, but a retrieved title or model judgment
-does not establish a gold label. Each candidate should retain its source
-URL, video identifier, retrieval date, exact query, query language, and
-any parent query used for expansion.
-\todo{Confirm source platforms, retrieval budgets, search models, and the saved query log.}
+\paragraph{Elements.}
+Annotators list every supported element, including brief appearances
+and elements outside the selected clips. Each row contains a local ID,
+a broad cultural association, a name, and all applicable evidence
+types (Appendix~\ref{sec:annotation-record}). Repeated appearances
+reuse the same ID. A \emph{cue} is an observation that helps identify
+an element. Several cues can support one element. For instance, the
+movements and clothing of Kecak dancers share an element ID. A cut and
+a textile can each be named independently, even on one garment.
+An observation and source time are optional on this sheet.
 
-\paragraph{Screening and evaluation units.}
-Reviewers should inspect the audiovisual content to confirm that the
-proposed cues are observable and belong to a coherent scene or event. They should
-also record whether the cultural interpretation depends on a title,
-description, subtitle, or other external information. A video's uploader
-location alone is insufficient evidence of a cultural context. Source
-videos and evaluation clips are different units: a long source may
-contain several relevant intervals. We propose retaining the source
-identifier and original timestamps when extracting an event, and storing
-discontinuous cue evidence as multiple intervals.
-\todo{Set source-duration filters, evaluation-clip limits, resolution requirements, and repeated-event handling.}
+\paragraph{Clips.}
+Annotators select windows only when they find at least two that differ
+in the elements present, their timing, or their connection.
+A change of camera angle alone is insufficient. Each window is a
+continuous interval of at least five seconds, recorded as
+$[t_{\mathrm{start}},t_{\mathrm{end}})$ in source seconds.
+Annotators use a comparable scope across windows, choosing visual,
+audio, or audiovisual evidence. They mark each supported
+(element ID, evidence type) pair within the window. A close-up of a
+waist wrap may support clothing alone, even when the full video also
+shows the dance steps. A checked window can contain no listed elements.
+Videos without a useful contrast still support Tasks~1 and~2.
 
-\paragraph{Rights and duplication.}
-Public accessibility does not establish permission to redistribute a
-video. The source record should include the license or permission status
-and the intended release format. Duplicate video identifiers should be
-merged. Reuploads, overlapping clips, and recordings of the same event
-should be grouped before any data split, with manual review of suspected
-matches.
-\todo{Confirm the rights-review process, redistribution policy, duplicate-detection method, and split grouping rules.}
+\paragraph{Pairs.}
+For $n$ distinct elements present in a clip, annotators record all
+$n(n-1)/2$ unordered pairs, including pairs within a tradition.
+Three elements require three rows, even if one has several evidence
+types. Each row contains one timing label, one content connection,
+and a required observation supporting the judgment. If the connection
+is unclear, the annotator records what information is missing.
+No pair rows are needed for zero or one element.
 
-\subsection{Annotation and Quality Control}
-% Original scaffold TODO: Describe annotator backgrounds, annotation stages,
-% agreement checks, and adjudication.
-We propose separating a factual scene description from a cultural note.
-The first records visible or audible events without assigning unobserved
-intent. The second explains the cultural association and records its
-supporting source or relevant expertise. This separation makes it
-possible to audit a correct cultural claim that lacks evidence in the
-particular video.
+\subsection{Reference Construction and Quality Control}
+\label{sec:quality}
+We plan to reconcile inventories before comparing labels. Local IDs
+link records within one annotation. Across annotators, reviewers
+must match the named objects or practices, check aliases, and resolve
+cases where one person groups several elements in one row.
+For example, a reviewer should distinguish a missing instrument from
+one described as a lute and one identified specifically as a pipa.
+A second check asks whether the proposed name and association are
+supported at the requested level of detail.
+% In the pilot, optional element notes do not provide an exhaustive
+% record of source times or of how an annotator learned a name.
+\todo{Set the acceptable naming levels, alias list, and adjudication procedure.}
 
-For each retained event, annotators would identify cue instances, assign
-component types and cultural associations, and mark supporting evidence
-channels and intervals. They would then label candidate relations between
-specified cues and their participating entities or contexts. Relation annotations may contain more than one edge
-per event; a single forced video-level category would hide valid
-combinations. The task definitions and proposed role inventory appear in
-Section~\ref{sec:tasks}.
+For clips, the checks cover time units, source bounds, valid element
+references, and complete pair coverage. Agreement on a relation
+requires a shared window, scope, and pair. Independently selected
+windows first need a separate check of selection agreement.
+\todo{Specify the shared-window review, agreement measures, and criteria
+for retaining disputed items.}
+\todo{Document recruitment, relevant familiarity, consent, and compensation.}
 
-Independent annotation should precede adjudication. Annotators should
-have relevant knowledge of the traditions they label, with a way to flag
-uncertainty and request additional review. The original search query and
-retrieval label should be hidden during independent annotation to reduce
-confirmation bias. Unresolved associations or roles should be retained
-as uncertain rather than silently converted into a single gold answer.
-\todo{Confirm recruitment, cultural expertise, annotation languages, compensation, number of judgments per item, and adjudication procedure.}
-
-Quality control should report agreement separately for cue recognition,
-cultural association, evidence channels, relation frames, and role
-assignment. A pilot should test both clear examples and boundary cases,
-including whether embedding and realization can be distinguished
-reliably. A relation class should enter the main evaluation only after
-its instructions produce reproducible judgments.
-\todo{Choose agreement measures and acceptance criteria; report measured agreement after the pilot.}
+\paragraph{Sources and splits.}
+We plan to group reuploads, overlapping excerpts, and recordings of
+the same event before splitting the data. Each source needs a rights
+review before release.
+\todo{Confirm event grouping, split policy, and permitted release formats.}
 
 \subsection{Dataset Statistics}
+\label{sec:pilot}
+% Source: SEA30 screening log and the three returned pilot inventories.
+% Counts below describe the pilot only. The 21 contrasts are screening
+% proposals, not verified relation changes or a count of test questions.
+We collected 55 candidates with distinct YouTube IDs and retained
+30 for the pilot. Their durations range from 59 seconds to
+21 minutes 59 seconds, with a median of 232.5 seconds. The title and
+description name both screening targets in 13 videos, one in 7, and
+neither in 10. Screeners proposed contrasting windows for 21 videos.
+Three annotators each returned inventories for all 30 videos.
+Table~\ref{tab:pilot} distinguishes these independent records from
+the underlying videos.
+
+Of the 345 element rows, 210 have multiple evidence types.
+In 70 of 90 inventories, two elements each have a type the other
+lacks. Swapping these types would preserve both lists and the
+number of types per element. Task~2 scores the links to detect
+such errors.
+% For each annotator and video, count once if there are two type sets
+% X and Y for which both X minus Y and Y minus X are nonempty.
+
+\begin{table}[t]
+\centering
+\small
+\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}lr@{}}
+\toprule
+Pilot unit & Count \\
+\midrule
+Source videos & 30 \\
+Full-video inventories & 90 \\
+Element rows & 345 \\
+Element--type links & 627 \\
+Clip rows & 230 \\
+Pair rows & 175 \\
+\bottomrule
+\end{tabular*}
+\caption{SEA30 pilot records before adjudication. Several annotators
+can describe the same element or select overlapping windows.}
+\label{tab:pilot}
+\end{table}
+\todo{Report final coverage and the number of verified examples per task.}

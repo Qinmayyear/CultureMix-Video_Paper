@@ -1,132 +1,144 @@
 \section{Tasks and Evaluation}
 \label{sec:tasks}
 
-% Original scaffold TODOs: task inputs, outputs, capabilities, construction, metrics, ambiguity.
-We propose two core tasks and one exploratory relation task.
-\todo{Confirm the final task set and freeze the annotation schema before test construction.}
+Tasks~1 and~2 use the full video with sound and on-screen text.
+Task~3 uses a given clip and a list of names. All three exclude
+uploader metadata. We propose the following metrics for reviewed
+examples. Table~\ref{tab:contrast} illustrates the tasks.
 
-\subsection{Cultural Cue Recognition}
+\begin{table*}[t]
+\centering
+\small
+\begin{tabularx}{\textwidth}{@{}llX@{}}
+\toprule
+Task & Input & Example answer \\
+\midrule
+1. Traditions & Full video & Korean and Indonesian traditions. \\
+\addlinespace
+2. Evidence & Full video &
+\textbf{Clothing} $\rightarrow E_1$, hanbok cut (Korean dress).
+The jacket has a crossed collar and a long front tie. \\
+& & \textbf{Object or material} $\rightarrow E_2$, batik (Indonesian textile tradition).
+A close-up shows motifs on a dark textile sample. \\
+& & \textbf{Visible text} $\rightarrow E_1, E_2$.
+An embedded caption names both features of the collaborative design. \\
+\midrule
+3. Clip relations & 00:54--01:02 &
+$E_1$ and $E_2$ present. \textbf{$E_1$ before $E_2$}, \textbf{juxtaposition only}.
+A garment detail is followed by a separate fabric sample. \\
+\addlinespace
+& 05:27--05:36 &
+$E_1$ and $E_2$ present. \textbf{Synchronous}, \textbf{same item or work}.
+The cut and fabric appear on one jacket. \\
+\bottomrule
+\end{tabularx}
+\caption{Training example CMV-044. We show selected visual entries
+for Task~2. Both Task~3 clips use the same inventory of IDs and names
+and the same visual scope. The elements stay the same while both
+relation labels change.}
+\label{tab:contrast}
+\end{table*}
+% The pilot supersedes the earlier six-frame role proposal. A relation
+% now has a timing label and a single content connection. Only context
+% has a provider. Historical alternatives are in the November design notes.
+
+\subsection{Task 1. Recognize Broad Traditions}
 \label{sec:cue-task}
-\paragraph{Input and output.}
-The input is a video unit with the modalities specified by its evaluation condition.
-The output is a set of records $\{(c_i,A_i,k_i)\}$, where $c_i$ is a cue concept, $A_i$ is its set of cultural associations, and $k_i$ is its component type.
-Cue recognition pools the supported associations of repeated occurrences
-of a concept within an evaluation unit. The relation task uses separate
-instance identifiers.
-The main condition does not supply the expected cues, a search query, or an uploader title.
-The model may return an empty set or state that the available evidence does not support a more specific association.
+\emph{Which cultural traditions are represented across the video?}
 
-\paragraph{Ability measured.}
-The task tests whether the model preserves distinct cultural associations within one scene or event.
-A correct event location does not substitute for a correct association of each practice or artifact.
-An association can be shared by several communities and should not be forced into a single-country answer.
+The model returns a set of short labels. A label can describe a
+national, regional, religious, or transnational tradition.
+We derive the reference by mapping reviewed element associations to
+broad labels and taking their union. For example, Balinese Kecak and
+a Minahasan dance can both contribute to the label \emph{Indonesian}.
+A Chinese lion dance in the same recording adds \emph{Chinese}.
+This task tests whether a model recognizes more than the most
+prominent tradition. It does not require the names of the dances.
 
-\paragraph{Construction and scoring.}
-The proposed reference uses canonical cue identifiers with accepted aliases.
-Predicted and reference cue records are aligned one-to-one by concept identifier; repeated identical records count as extra predictions.
-Cue precision, recall, and F1 measure discovery.
-Association-set F1 and component accuracy are reported on matched cues, alongside end-to-end record F1 requiring the concept, association set, and component to be correct.
-This prevents conditional scores from concealing missed cues.
-We also report macro averages by cultural association and domain with the corresponding sample counts.
-\todo{Confirm concept-level aggregation versus instance-level recognition; define aliases, acceptable association sets, and adjudication of open-vocabulary answers.}
+We propose set precision, recall, and F1 per video, averaged across
+videos. A more specific label counts when it maps to an accepted
+broad label. The mapping must account for shared traditions.
+\todo{Freeze the broad labels and acceptable mappings on development data.}
 
-\subsection{Cue-Modality Attribution}
+\subsection{Task 2. Name Elements by Evidence Type}
 \label{sec:modality-task}
-\paragraph{Input and output.}
-The model receives a video and a validated cue identifier or short description.
-It predicts the set of evidence channels that support that cue in the supplied input.
-An empty set is valid when the supplied condition contains no supporting evidence.
-The candidate channels are visual appearance, visual action, music or other non-speech sound, speech, and visible text.
-An externally supplied subtitle or transcript has its own label when that input is available.
-\todo{Validate channel boundaries and whether appearance/action should be separate subclasses of the visual modality.}
+\emph{Which evidence types help identify cultural elements? Under each
+selected type, what elements do you recognize, and what did you see
+or hear?}
 
-\paragraph{Ability measured.}
-The task assesses attribution of an interpretation to observable evidence.
-The presence of music alone does not establish that music supports the cultural label.
-Annotators must identify a relevant passage, action, object, or sound and explain its connection to the cue.
-A textual assertion inside a video is distinguished from a direct depiction of the practice.
-Providing the cue isolates evidence attribution from cue-discovery errors.
+First, the model selects all applicable types from the nine choices
+in Table~\ref{tab:types}. It then lists the elements under each selected
+type. Each entry gives a reusable ID, the element name, its cultural
+association, and a short observation specific to that type.
+No element names or timestamps are supplied. Repeated evidence for
+the same element under one type yields one entry. An element supported
+by several types appears under each with the same ID.
 
-\paragraph{Scoring and controls.}
-The proposed metrics are micro-F1, macro-F1, and exact-set match over channel labels.
-Gold evidence records support auditing of these labels, but precise temporal localization is not required by the core task.
-A cue-description-only baseline tests whether the answer can be guessed from the concept rather than the video.
-Matched cases in which the same cue is supported by different channels provide a stronger test.
-\todo{Specify evidence granularity and the manual procedure for determining that a channel supports a cue.}
+For example, an entry for Kecak under \emph{action} could mention a
+line of dancers extending their arms. Under \emph{clothing}, the same
+ID could refer to their checked waist wraps. A model could select both
+types correctly yet assign the clothing to a different dance.
 
-\subsection{Candidate: Relation Frames and Roles}
+\paragraph{Scoring.}
+We propose one-to-one matching of predicted and reference elements
+within a video, allowing reviewed aliases. We compute precision,
+recall, and F1 separately for the selected evidence types, distinct
+elements, and (element, type) links. A correct type attached to the
+wrong element earns no link credit. We also check cultural
+associations on matched elements and report joint scores requiring
+the correct association for a link. Reviewers check plausible extra
+answers before treating them as false positives.
+The pilot makes free-text evidence notes optional, so a missing note
+cannot serve as a negative reference for an observation.
+\todo{Set the review rubric and sampling plan for generated observations.}
+
+\subsection{Task 3. Identify Elements and Relations in a Clip}
 \label{sec:relation-task}
-\paragraph{Input and output.}
-The initial pairwise setting supplies a video and two validated target nodes in random order.
-A node may be a cultural cue or an identified entity, event, or context participating in its realization.
-Any cultural association of a carrier or context requires its own evidence.
-The model outputs a relation frame and an assignment of node identifiers to that frame's roles.
-For symmetric frames, argument order has no effect on correctness.
-An insufficient-evidence answer is allowed when the input cannot establish the relation.
-This is a classification task over situated elements, not over country names.
-\todo{Confirm the node types and whether relations with more than two participants require an explicit result node or an event-level record.}
+\emph{Which listed elements appear in this clip? For each pair present,
+when do they appear relative to one another, and what connects them?}
 
-\paragraph{Candidate frames.}
-\begin{description}
-    \item[Co-presence.] Two \emph{participants} share a coherent scene or event. This relation alone makes no claim about their integration.
-    \item[Embedding.] An \emph{element} occurs within a receiving \emph{context}, such as an event, institution, or place.
-    \item[Realization.] A cultural \emph{form} is performed, worn, made, or enacted by a \emph{carrier}.
-    \item[Incorporation.] A \emph{component} becomes part of an identifiable \emph{base} artifact or practice.
-    \item[Derivation.] A \emph{source} work or repertoire is expressed through a \emph{derivative} realization.
-    \item[Synthesis.] Two \emph{contributors} form an integrated result without a stable component--base distinction. The pairwise setting treats the result as event context.
-\end{description}
-Co-presence and the contributor roles of synthesis are symmetric.
-The other frames have different role slots.
-For example, incorporation assigns a textile to the component role and a garment to the base role; reversing these assignments changes the claim.
-The ordering is a representation convention, not a measure of dominance or historical transfer.
-% Conflict from prior discussion: a five-frame option merges realization into embedding.
-\todo{Test six frames against the five-frame alternative that merges embedding and realization; confirm whether synthesis can be annotated reliably.}
+We supply the clip, its evidence scope, and all element names from
+the video. The list omits observations, associations, and timestamps.
+We propose neutral IDs to hide cultural groupings. The model selects
+the IDs present and reports one timing label and one content
+connection for each selected pair. Other pairs receive N/A.
 
-\paragraph{What counts as a gold relation.}
-Multiple relations may hold for one pair or one video.
-The annotation should retain all supported frames rather than force one primary label.
-Under this working convention, co-presence may accompany a more specific
-frame. Established coexistence is distinct from insufficient evidence to
-identify an event or its participants.
-For an initial diagnostic, we propose a target-frame decision followed by role binding.
-Joint prediction can then return a set of supported frame--role records.
-Derivation requires evidence of a source relationship; resemblance alone is insufficient.
-Cases requiring external provenance belong in a separately specified metadata condition.
-\todo{Choose between a set-valued joint task and a curated single-relation subset; decide whether co-presence is independent or only a fallback, and define ambiguity and multiple valid answers.}
+\paragraph{Timing.}
+The four options are \emph{synchronous}, \emph{left before right},
+\emph{right before left}, and \emph{partial overlap or alternating}.
+Synchronous means that both elements are present together throughout
+the relevant display. The two ordered labels require disjoint
+appearances with a single order in the recording. Staggered
+overlap and repeated alternation share the fourth label.
 
-\paragraph{Diagnostic settings.}
-In \emph{oracle-frame role binding}, the gold frame and target nodes are provided, and the model fills the roles.
-In \emph{joint frame and role classification}, target nodes are provided and both the frame and roles are predicted.
-The first setting separates role confusion from frame confusion.
-Node descriptions must not state the target relation.
-Because semantic types such as ``troupe'' and ``dance'' can still reveal roles, a node-text-only baseline is essential.
-\todo{Construct balanced node pairs and matched video alternatives to measure gains beyond description-only prediction.}
+\paragraph{Content connection.}
+The five options are \emph{same item or work}, \emph{coordinated
+activity}, \emph{one supplies context for the other}, \emph{juxtaposition
+only}, and \emph{insufficient evidence}. Only context requires a
+direction. The model identifies the provider by ID. The annotation
+sheet places it on the left. At evaluation time, we propose varying
+the display order and remapping the timing labels accordingly.
+For example, a banner can identify the occasion for a dance.
+Reversing the list order changes which ID is on the left, but
+the banner still supplies the context.
 
-\paragraph{Metrics.}
-For a single target relation, joint exact match requires the frame and every role to be correct.
-Frame macro-F1 and oracle-frame role accuracy provide component scores.
-If multiple relations are allowed, record precision, recall, and F1 are computed after one-to-one matching, with exact set match reported separately.
-Symmetric role permutations are treated as equivalent.
-Swap consistency checks that changing node order preserves the semantic prediction.
-It is reported alongside accuracy because a consistently wrong model can still pass this check.
-\todo{Freeze the primary relation metric after the annotation pilot and specify the treatment of abstention.}
+Two activities can be synchronous yet independent. A lion dance
+on a stage and a separate dance on a lawn can proceed at the same
+time. Their connection is juxtaposition.
 
-\subsection{Optional Tasks and Evaluation Protocols}
-\label{sec:optional-tasks}
-Temporal evidence grounding would return a set of intervals for a named cue, extending the localization setting of Cultural Moment Benchmark \citep{satar-etal-2026-cultural}.
-Repeated appearances should be separate spans, not one interval covering unrelated content.
-One-to-one span matching at a stated temporal IoU threshold supports precision, recall, and F1.
-Spatial grounding would be limited to cues with localizable visible regions, following the recognition--grounding distinction in Seeing Culture \citep{satar-etal-2025-seeing}.
-\todo{Decide whether to annotate either grounding task and set its evaluation thresholds.}
+\paragraph{Scoring.}
+The reference presence set contains each ID with at least one cue
+in the specified window and scope. We propose set F1 for presence,
+with exact agreement for an empty reference. If either member is
+absent in the reference, both relation fields are inapplicable (N/A).
+Such pairs do not enter relation accuracy. Omitting a pair that is
+present in the reference counts as an error. \emph{Insufficient
+evidence} is a valid connection label when both members are present.
 
-Cross-language consistency would use validated translations of the same question about the same video, informed by multilingual cultural QA and aligned evaluation \citep{romero2024cvqa,zheng-etal-2026-mmac}.
-Agreement and joint correctness should both be reported.
-Context robustness would compare matched instances of a practice in different contexts.
-Natural recordings can support matched comparisons, but do not isolate the causal effect of context if performers, camera views, and actions also differ.
-\todo{Select at most one primary diagnostic extension and establish matched-pair controls.}
-
-Compositional generalization is a split strategy rather than an additional annotation task.
-A held-out culture pair or cue--frame combination should use components that each appear in development data.
-All versions of one recording and related event must remain in the same split.
-For pretrained models, ``unseen'' refers only to the benchmark's declared partitions; it does not establish absence from pretraining.
-\todo{Choose a test-only or train/development/test release and verify support for each held-out composition.}
+We report timing and connection accuracy separately, along with
+joint accuracy requiring both labels and the correct context provider
+when applicable. A separate run that supplies the present pair
+isolates relation errors from presence errors. We propose reporting
+results separately for pairs within and across broad traditions.
+\todo{Set aggregation weights across videos, clips, and pairs, and
+define the treatment of shared cultural associations.}

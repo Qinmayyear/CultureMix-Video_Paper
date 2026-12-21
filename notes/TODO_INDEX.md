@@ -1,57 +1,27 @@
 # Manuscript TODO index
 
-Open decisions in drafted sections as of 9 November 2026.
+12 open decisions in the drafted sections as of 21 December 2026. Empty sections are listed in [DRAFT_README.md](DRAFT_README.md).
 
-1. **01_introduction.tex** — Confirm the final domain coverage after audiovisual screening.
+1. [03_benchmark.tex · L110](../sections/03_benchmark.tex#L110) — Set the acceptable naming levels, alias list, and adjudication procedure.
 
-2. **03_benchmark.tex** — Confirm the cultural descriptors and references used to validate associations.
+2. [03_benchmark.tex · L116](../sections/03_benchmark.tex#L116) — Specify the shared-window review, agreement measures, and criteria for retaining disputed items.
 
-3. **03_benchmark.tex** — Validate these inclusion boundaries on examples with shared traditions and overlapping contexts.
+3. [03_benchmark.tex · L118](../sections/03_benchmark.tex#L118) — Document recruitment, relevant familiarity, consent, and compensation.
 
-4. **03_benchmark.tex** — Confirm the final domain list, cultural coverage, and feasible collection targets.
+4. [03_benchmark.tex · L124](../sections/03_benchmark.tex#L124) — Confirm event grouping, split policy, and permitted release formats.
 
-5. **03_benchmark.tex** — Confirm source platforms, retrieval budgets, search models, and the saved query log.
+5. [03_benchmark.tex · L167](../sections/03_benchmark.tex#L167) — Report final coverage and the number of verified examples per task.
 
-6. **03_benchmark.tex** — Set source-duration filters, evaluation-clip limits, resolution requirements, and repeated-event handling.
+6. [04_tasks.tex · L61](../sections/04_tasks.tex#L61) — Freeze the broad labels and acceptable mappings on development data.
 
-7. **03_benchmark.tex** — Confirm the rights-review process, redistribution policy, duplicate-detection method, and split grouping rules.
+7. [04_tasks.tex · L93](../sections/04_tasks.tex#L93) — Set the review rubric and sampling plan for generated observations.
 
-8. **03_benchmark.tex** — Confirm recruitment, cultural expertise, annotation languages, compensation, number of judgments per item, and adjudication procedure.
+8. [04_tasks.tex · L143](../sections/04_tasks.tex#L143) — Set aggregation weights across videos, clips, and pairs, and define the treatment of shared cultural associations.
 
-9. **03_benchmark.tex** — Choose agreement measures and acceptance criteria; report measured agreement after the pilot.
+9. [05_experiments.tex · L7](../sections/05_experiments.tex#L7) — Confirm the model lineup, including the proprietary baseline, checkpoint revisions, API snapshots, and inference budgets.
 
-10. **04_tasks.tex** — Confirm the final task set and freeze the annotation schema before test construction.
+10. [05_experiments.tex · L30](../sections/05_experiments.tex#L30) — Specify the transcript and text controls, input budgets, and answerability checks for each condition.
 
-11. **04_tasks.tex** — Confirm concept-level aggregation versus instance-level recognition; define aliases, acceptable association sets, and adjudication of open-vocabulary answers.
+11. [05_experiments.tex · L48](../sections/05_experiments.tex#L48) — Verify enough examples of each contrast and specify frame selection.
 
-12. **04_tasks.tex** — Validate channel boundaries and whether appearance/action should be separate subclasses of the visual modality.
-
-13. **04_tasks.tex** — Specify evidence granularity and the manual procedure for determining that a channel supports a cue.
-
-14. **04_tasks.tex** — Confirm the node types and whether relations with more than two participants require an explicit result node or an event-level record.
-
-15. **04_tasks.tex** — Test six frames against the five-frame alternative that merges embedding and realization; confirm whether synthesis can be annotated reliably.
-
-16. **04_tasks.tex** — Choose between a set-valued joint task and a curated single-relation subset; decide whether co-presence is independent or only a fallback, and define ambiguity and multiple valid answers.
-
-17. **04_tasks.tex** — Construct balanced node pairs and matched video alternatives to measure gains beyond description-only prediction.
-
-18. **04_tasks.tex** — Freeze the primary relation metric after the annotation pilot and specify the treatment of abstention.
-
-19. **04_tasks.tex** — Decide whether to annotate either grounding task and set its evaluation thresholds.
-
-20. **04_tasks.tex** — Select at most one primary diagnostic extension and establish matched-pair controls.
-
-21. **04_tasks.tex** — Choose a test-only or train/development/test release and verify support for each held-out composition.
-
-22. **05_experiments.tex** — Confirm the model lineup, including the proprietary baseline, checkpoint revisions, API snapshots, and inference budgets.
-
-23. **05_experiments.tex** — Confirm the input conditions and the content and authorship of supplied text.
-
-24. **05_experiments.tex** — Define modality-specific answerability, reference masks, and coverage reporting before evaluation.
-
-25. **05_experiments.tex** — Confirm oracle input fields, instance-resolution outputs, the leakage control, and whether to retain the end-to-end relation condition.
-
-26. **10_appendix.tex** — Confirm the node schema and treatment of integrated results.
-
-27. **10_appendix.tex** — Freeze field names and allowed values after the pilot.
+12. [10_appendix.tex · L80](../sections/10_appendix.tex#L80) — Define when a broader name is acceptable and how reviewers handle a connection with two plausible labels.

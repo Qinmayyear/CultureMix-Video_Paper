@@ -1,42 +1,44 @@
 \section{Introduction}
 \label{sec:introduction}
 
-% Original scaffold TODO: motivation, gap, benchmark, and contributions.
-Video understanding involves knowledge about the practices, objects, and social settings that a video depicts.
-A model may recognize a procession or a meal yet miss the particular tradition that gives it meaning.
-Cultural benchmarks therefore ask models to interpret content across communities and languages, rather than assume that performance on a general benchmark transfers uniformly to every cultural setting.
-This concern motivates cultural image and video benchmarks
+Consider a search for footage of a jacket that combines a Korean
+hanbok cut with Indonesian batik. In one fashion presentation, the camera first shows a garment
+detail and then a separate textile sample. Later, the cut and the fabric
+appear on the same jacket. A search for either term could retrieve both
+passages. Only the second passage shows how the two features are combined.
+% CMV-044 is a training example. The supplied interval is the input to
+% Task 3. The benchmark does not require retrieval or boundary prediction.
+
+Cultural benchmarks test whether models recognize practices and artifacts
+across communities and languages
 \citep{nayak-etal-2024-benchmarking,shafique-etal-2025-culturally,Singh_2026_CVPR}.
+CultureMix studies whether the presence of other cultural cues changes
+how models recognize food in images \citep{Kim_2026_CVPR}.
+The Cultural Moment Benchmark asks models to locate a cultural concept
+in time \citep{satar-etal-2026-cultural}.
+The example above raises a further question.
+\emph{When several traditions appear in a video, can a model identify
+what supports each cultural label and tell how the elements are connected
+in a particular moment?}
 
-Cultural cues also appear together in ways that do not fit a single label for the whole video.
-Consider a lion dance performed during a community event outside China.
-The form, the participants, the event, and the language heard in the recording may have different cultural associations.
-The setting can help explain the event without changing the identity of the performance.
-Similarly, a recognizable textile may become part of a garment associated with another tradition.
-These examples motivate cultural mixing as an evaluation setting that includes coexistence and recontextualization as well as adaptation and fusion.
-% Illustrative examples, not claims about adjudicated benchmark items.
+One difficulty is that several observations can point to the same
+element. The movements and checked waist wraps of Kecak performers can
+both help identify the dance. Conversely, one garment can carry evidence
+for two distinct elements, such as its cut and its fabric. Counting
+labels alone obscures these differences. A second difficulty is that
+the evidence changes over time. Even when a video title names both
+elements, it may give no indication of when they appear together.
 
-Existing work provides several parts of this evaluation problem.
-Cultural question answering assesses knowledge about culturally situated content.
-Mixed-context image evaluation examines whether a target remains recognizable when other cultural cues are present \citep{Kim_2026_CVPR}.
-Video adds procedures, changing social roles, speech, music, and evidence that may recur at separated moments.
-An assessment of cultural mixing should therefore establish both which cues are present and how the evidence supports their interpretation.
-It should also distinguish recognizing two cues from understanding the relation between them.
-
-We develop \benchmark{} around this distinction.
-The basic unit is a culturally associated cue instance, such as a practice, material, sound, visible text, or event setting.
-Each cue has a description, a component type, one or more supported cultural associations, and an evidence record.
-The proposed core tasks ask models to recover these cues and identify the channels that support them.
-A candidate relation task connects cues and their participating entities or contexts through a relation frame with explicit roles.
-For example, a practice and the group performing it occupy different roles; two parallel cultural displays may instead have a symmetric relation.
-Role assignment expresses the organization visible in a sample, without asserting the historical direction of cultural influence.
-
-Our initial retrieval exploration focused on performing arts and media adaptations.
-The intended scope also includes food, clothing and materials, ceremonies, craft, and other everyday practices.
-\todo{Confirm the final domain coverage after audiovisual screening.}
-
+We organize \benchmark{} around three tasks derived from the same
+annotation records.
 \begin{itemize}
-    \item We define cultural mixing in video to include coexistence, recontextualization, and adaptation.
-    \item We represent each cue through its cultural associations, component type, and supporting evidence.
-    \item We propose tasks for cue recognition and modality attribution, plus a candidate task for classifying relations and assigning roles. Modality and text-only controls test which inputs support each prediction.
+    \item We distinguish the broad traditions represented in a video
+    from the specific elements that support each association.
+    \item We link each named element to one or more of nine evidence
+    types. This lets us test whether a model assigns a cue to the
+    right element even when it recognizes all the names.
+    \item We use selected clips from the same recording to test
+    presence, temporal order, and content connections separately.
+    Supplying a verified inventory lets us examine relation judgments
+    independently of errors in discovering the elements.
 \end{itemize}
